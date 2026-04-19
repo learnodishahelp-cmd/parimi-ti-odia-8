@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ସପ୍ତମ ଶ୍ରେଣୀ ପରିମିତି - NCERT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Oriya', sans-serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+        }
+        .ncert-container {
+            background: #ffffff;
+            border-top: 10px solid #0369a1;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        .option-card {
+            transition: all 0.2s ease;
+            border: 2px solid #e2e8f0;
+        }
+        .option-card:hover:not(.disabled) {
+            border-color: #0369a1;
+            background-color: #f0f9ff;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d !important;
+        }
+        .math-font {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="p-4 flex items-center justify-center">
+
+    <div id="app" class="w-full max-w-3xl">
+        <!-- Start Screen -->
+        <div id="start-screen" class="ncert-container rounded-3xl p-10 text-center">
+            <div class="mb-6 inline-flex items-center justify-center w-24 h-24 bg-blue-100 rounded-full text-blue-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-slate-900 mb-4">ପରିସୀମା ଓ କ୍ଷେତ୍ରଫଳ</h1>
+            <p class="text-slate-600 mb-8 max-w-md mx-auto text-lg">NCERT ସପ୍ତମ ଶ୍ରେଣୀ ପାଠ୍ୟକ୍ରମ ଅନୁଯାୟୀ ସାମାନ୍ତରିକ ଚିତ୍ର, ତ୍ରିଭୁଜ ଏବଂ ବୃତ୍ତର ପରିମିତି ଅଭ୍ୟାସ।</p>
+            
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                    <div class="text-2xl font-bold text-blue-700">୨୫</div>
+                    <div class="text-xs text-blue-500 uppercase font-bold tracking-widest">ପ୍ରଶ୍ନ</div>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                    <div class="text-2xl font-bold text-blue-700">NCERT</div>
+                    <div class="text-xs text-blue-500 uppercase font-bold tracking-widest">ଲେଭଲ୍</div>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-5 rounded-2xl shadow-lg transition-all text-xl">
+                ଅଭ୍ୟାସ ଆରମ୍ଭ କରନ୍ତୁ
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden ncert-container rounded-3xl p-6 md:p-10">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">ପ୍ରଶ୍ନ ସଂଖ୍ୟା</span>
+                    <span id="q-counter" class="text-xl font-bold text-slate-800">1 / 25</span>
+                </div>
+                <div class="flex-1 mx-6 h-3 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div id="score-badge" class="px-4 py-2 bg-slate-900 text-white rounded-xl font-bold">00</div>
+            </div>
+
+            <h2 id="question-text" class="text-xl md:text-2xl font-semibold text-slate-800 mb-10 leading-relaxed min-h-[90px]"></h2>
+
+            <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <div class="mt-12">
+                <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-black text-white font-bold py-5 rounded-2xl shadow-xl transition-all flex items-center justify-center space-x-2">
+                    <span>ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden ncert-container rounded-3xl p-12 text-center">
+            <div id="result-icon" class="text-6xl mb-6">🎯</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">ପରୀକ୍ଷା ଫଳାଫଳ</h2>
+            <div class="my-8 p-6 bg-blue-50 rounded-3xl inline-block border-2 border-blue-100">
+                <div class="text-6xl font-black text-blue-700" id="final-score">0</div>
+                <div class="text-blue-900 font-bold mt-2 tracking-widest">ମୋଟ ସ୍କୋର</div>
+            </div>
+            <p id="result-msg" class="text-lg text-slate-600 mb-10 font-medium"></p>
+            
+            <button onclick="location.reload()" class="w-full bg-slate-900 text-white font-bold py-5 rounded-2xl">ପୁଣିଥରେ ଚେଷ୍ଟା କରନ୍ତୁ</button>
+        </div>
+    </div>
+
+    <script>
+        const ncertQuestionsOdia = [
+            { q: "ଭୂମି 'b' ଏବଂ ଉଚ୍ଚତା 'h' ହେଲେ ସାମାନ୍ତରିକ ଚିତ୍ରର କ୍ଷେତ୍ରଫଳ କେତେ?", a: ["b + h", "b × h", "2(b + h)", "½ × b × h"], c: "b × h" },
+            { q: "ବୃତ୍ତର ପରିଧି ଏବଂ ଏହାର ବ୍ୟାସର ଅନୁପାତକୁ କଣ କୁହାଯାଏ?", a: ["π (ପାଇ)", "2π", "ବ୍ୟାସାର୍ଦ୍ଧ", "କ୍ଷେତ୍ରଫଳ"], c: "π (ପାଇ)" },
+            { q: "ଗୋଟିଏ ବର୍ଗକ୍ଷେତ୍ରର ପରିସୀମା ୪୮ ସେମି ହେଲେ, ଏହାର କ୍ଷେତ୍ରଫଳ କେତେ?", a: ["୧୨ ବର୍ଗ ସେମି", "୧୪୪ ବର୍ଗ ସେମି", "୯୬ ବର୍ଗ ସେମି", "୧୦୦ ବର୍ଗ ସେମି"], c: "୧୪୪ ବର୍ଗ ସେମି" },
+            { q: "ଏକ ତ୍ରିଭୁଜର କ୍ଷେତ୍ରଫଳ, ସମାନ ଭୂମି ଓ ଉଚ୍ଚତା ବିଶିଷ୍ଟ ସାମାନ୍ତରିକ ଚିତ୍ରର କ୍ଷେତ୍ରଫଳର ___ ।", a: ["ସମାନ", "ଦୁଇଗୁଣ", "ଅଧା", "ଏକ-ତୃତୀୟାଂଶ"], c: "ଅଧା" },
+            { q: "୭ ସେମି ବ୍ୟାସାର୍ଦ୍ଧ ବିଶିଷ୍ଟ ଏକ ବୃତ୍ତକୁ ଦୁଇଟି ଅର୍ଦ୍ଧବୃତ୍ତରେ କଟାଗଲେ, ପ୍ରତ୍ୟେକର ପରିସୀମା କେତେ ହେବ?", a: ["୨୨ ସେମି", "୪୪ ସେମି", "୩୬ ସେମି", "୨୫ ସେମି"], c: "୩୬ ସେମି" },
+            { q: "ଯଦି ଏକ ସାମାନ୍ତରିକ ଚିତ୍ରର କ୍ଷେତ୍ରଫଳ ୨୪ ବର୍ଗ ସେମି ଏବଂ ଭୂମି ୪ ସେମି ହୁଏ, ତେବେ ଏହାର ଉଚ୍ଚତା କେତେ?", a: ["୬ ସେମି", "୧୨ ସେମି", "୮ ସେମି", "୧୦ ସେମି"], c: "୬ ସେମି" },
+            { q: "୧ ବର୍ଗ ସେମି ସମାନ କେତେ ବର୍ଗ ମିଲିମିଟର (mm²)?", a: ["୧୦", "୧୦୦", "୧୦୦୦", "୧"], c: "୧୦୦" },
+            { q: "ଏକ ବୃତ୍ତାକାର କ୍ଷେତ୍ରର ଚାରିପାଖର ଦୂରତାକୁ କଣ କୁହାଯାଏ?", a: ["କ୍ଷେତ୍ରଫଳ", "ବ୍ୟାସ", "ପରିଧି", "ଆୟତନ"], c: "ପରିଧି" },
+            { q: "ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧକୁ ଦୁଇଗୁଣ କଲେ, ଏହାର ପରିଧି କେତେ ଗୁଣ ହେବ?", a: ["ଦୁଇଗୁଣ", "ତିନିଗୁଣ", "ଚାରିଗୁଣ", "ସମାନ ରହିବ"], c: "ଦୁଇଗୁଣ" },
+            { q: "୧୦ ସେମି ଭୂମି ଏବଂ ୫ ସେମି ଉଚ୍ଚତା ବିଶିଷ୍ଟ ତ୍ରିଭୁଜର କ୍ଷେତ୍ରଫଳ କେତେ?", a: ["୫୦ ବର୍ଗ ସେମି", "୨୫ ବର୍ଗ ସେମି", "୧୫ ବର୍ଗ ସେମି", "୧୦୦ ବର୍ଗ ସେମି"], c: "୨୫ ବର୍ଗ ସେମି" },
+            { q: "୧ ହେକ୍ଟର ସମାନ କେତେ ବର୍ଗ ମିଟର?", a: ["୧,୦୦୦", "୧୦,୦୦୦", "୧୦୦", "୧,୦୦,୦୦୦"], c: "୧୦,୦୦୦" },
+            { q: "ଏକ ବୃତ୍ତର ବ୍ୟାସ ୧୪ ସେମି ହେଲେ, ଏହାର କ୍ଷେତ୍ରଫଳ କେତେ? (π = 22/7)", a: ["୧୫୪ ବର୍ଗ ସେମି", "୪୪ ବର୍ଗ ସେମି", "୬୧୬ ବର୍ଗ ସେମି", "୭୭ ବର୍ଗ ସେମି"], c: "୧୫୪ ବର୍ଗ ସେମି" },
+            { q: "ଏକ ଆୟତକ୍ଷେତ୍ରର କ୍ଷେତ୍ରଫଳ ୨୫୦ ବର୍ଗ ମିଟର। ଯଦି ଏହାର ଦୈର୍ଘ୍ୟ ୨୫ ମିଟର ହୁଏ, ପ୍ରସ୍ଥ କେତେ?", a: ["୧୦ ମିଟର", "୨୦ ମିଟର", "୧୫ ମିଟର", "୫ ମିଟର"], c: "୧୦ ମିଟର" },
+            { q: "କାହାର କ୍ଷେତ୍ରଫଳ ଅଧିକ: ୪ ସେମି ବାହୁ ବିଶିଷ୍ଟ ବର୍ଗକ୍ଷେତ୍ର କିମ୍ବା ୫ ସେମି × ୩ ସେମିର ଆୟତକ୍ଷେତ୍ର?", a: ["ବର୍ଗକ୍ଷେତ୍ର", "ଆୟତକ୍ଷେତ୍ର", "ଉଭୟ ସମାନ", "କୌଣସିଟି ନୁହେଁ"], c: "ବର୍ଗକ୍ଷେତ୍ର" },
+            { q: "୩.୫ ସେମି ବ୍ୟାସାର୍ଦ୍ଧ ବିଶିଷ୍ଟ ବୃତ୍ତର କ୍ଷେତ୍ରଫଳ କେତେ? (π = 22/7)", a: ["୩୮.୫ ବର୍ଗ ସେମି", "୧୧.୦ ବର୍ଗ ସେମି", "୧୫.୪ ବର୍ଗ ସେମି", "୭୭.୦ ବର୍ଗ ସେମି"], c: "୩୮.୫ ବର୍ଗ ସେମି" },
+            { q: "ସାମାନ୍ତରିକ ଚିତ୍ରର କ୍ଷେତ୍ରଫଳ = ଭୂମି × ___", a: ["ପାର୍ଶ୍ୱ", "ପରିସୀମା", "ଉଚ୍ଚତା", "କର୍ଣ୍ଣ"], c: "ଉଚ୍ଚତା" },
+            { q: "ଏକ ସମକୋଣୀ ତ୍ରିଭୁଜର କ୍ଷେତ୍ରଫଳ ୬ ବର୍ଗ ସେମି। ଯଦି ଏହାର ଭୂମି ୩ ସେମି ହୁଏ, ତେବେ ଉଚ୍ଚତା କେତେ?", a: ["୨ ସେମି", "୪ ସେମି", "୬ ସେମି", "୯ ସେମି"], c: "୪ ସେମି" },
+            { q: "ଏକ ବୃତ୍ତର ପରିଧି ୪୪ ସେମି ହେଲେ, ଏହାର ବ୍ୟାସାର୍ଦ୍ଧ କେତେ?", a: ["୭ ସେମି", "୧୪ ସେମି", "୨୧ ସେମି", "୩.୫ ସେମି"], c: "୭ ସେମି" },
+            { q: "୧୦ ସେମି ବାହୁ ବିଶିଷ୍ଟ ଏକ ବର୍ଗାକାର ତାରକୁ ବଙ୍କାଇ ୧୨ ସେମି ଦୈର୍ଘ୍ୟ ବିଶିଷ୍ଟ ଆୟତକ୍ଷେତ୍ର କଲେ, ଏହାର ପ୍ରସ୍ଥ କେତେ ହେବ?", a: ["୮ ସେମି", "୧୦ ସେମି", "୬ ସେମି", "୧୨ ସେମି"], c: "୮ ସେମି" },
+            { q: "ଏକ ଆବଦ୍ଧ ସମତଳ ଚିତ୍ର ଦ୍ୱାରା ଅଧିକୃତ ସ୍ଥାନକୁ କଣ କୁହାଯାଏ?", a: ["ପରିସୀମା", "କ୍ଷେତ୍ରଫଳ", "ସୀମା", "ଦୈର୍ଘ୍ୟ"], c: "କ୍ଷେତ୍ରଫଳ" },
+            { q: "ବୃତ୍ତର କ୍ଷେତ୍ରଫଳ ସୂତ୍ରଟି କଣ?", a: ["2πr", "πr²", "πd", "2πr²"], c: "πr²" },
+            { q: "ଏକ ସାମାନ୍ତରିକ ଚିତ୍ରର ସନ୍ନିହିତ ବାହୁ ୫ ସେମି ଓ ୪ ସେମି ହେଲେ, ଏହାର ପରିସୀମା କେତେ?", a: ["୯ ସେମି", "୧୮ ସେମି", "୨୦ ସେମି", "୪୦ ସେମି"], c: "୧୮ ସେମି" },
+            { q: "ତ୍ରିଭୁଜର କ୍ଷେତ୍ରଫଳ = ½ × ଭୂମି × ___", a: ["ଉଚ୍ଚତା", "ପାର୍ଶ୍ୱ", "ପ୍ରସ୍ଥ", "ମଧ୍ୟମା"], c: "ଉଚ୍ଚତା" },
+            { q: "ଯଦି ଏକ ବୃତ୍ତର ପରିଧି ୩୧.୪ ସେମି ହୁଏ, ତେବେ କ୍ଷେତ୍ରଫଳ କେତେ? (π = 3.14)", a: ["୭୮.୫ ବର୍ଗ ସେମି", "୩୧.୪ ବର୍ଗ ସେମି", "୧୦୦ ବର୍ଗ ସେମି", "୫୦ ବର୍ଗ ସେମି"], c: "୭୮.୫ ବର୍ଗ ସେମି" },
+            { q: "ତ୍ରିଭୁଜର ଭୂମି ଓ ଉଚ୍ଚତାକୁ ଦୁଇଗୁଣ କଲେ, ଏହାର କ୍ଷେତ୍ରଫଳ କେତେ ଗୁଣ ହେବ?", a: ["୨ ଗୁଣ", "୪ ଗୁଣ", "୮ ଗୁଣ", "୬ ଗୁଣ"], c: "୪ ଗୁଣ" }
+        ];
+
+        let state = { questions: [], current: 0, score: 0, answered: false };
+
+        function toOdia(num) {
+            const odia = ['୦', '୧', '୨', '୩', '୪', '୫', '୬', '୭', '୮', '୯'];
+            return num.toString().split('').map(d => odia[d] || d).join('');
+        }
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            state.questions = shuffle([...ncertQuestionsOdia]);
+            state.current = 0;
+            state.score = 0;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            render();
+        }
+
+        function render() {
+            state.answered = false;
+            const q = state.questions[state.current];
+            document.getElementById('q-counter').innerText = `${toOdia(state.current + 1)} / ${toOdia(25)}`;
+            document.getElementById('score-badge').innerText = toOdia(state.score);
+            document.getElementById('progress-bar').style.width = `${((state.current + 1) / 25) * 100}%`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+
+            const opts = shuffle([...q.a]);
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-card w-full text-left p-5 rounded-2xl font-semibold text-slate-700 bg-white flex items-center shadow-sm';
+                btn.innerHTML = `<span class="text-lg">${opt}</span>`;
+                btn.onclick = () => {
+                    if (state.answered) return;
+                    state.answered = true;
+                    const correct = q.c;
+                    if (opt === correct) {
+                        btn.classList.add('correct');
+                        state.score++;
+                    } else {
+                        btn.classList.add('wrong');
+                        Array.from(grid.children).forEach(b => {
+                            if (b.innerText === correct) b.classList.add('correct');
+                        });
+                    }
+                    document.getElementById('next-btn').classList.remove('hidden');
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            state.current++;
+            if (state.current < 25) render();
+            else {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('result-screen').classList.remove('hidden');
+                document.getElementById('final-score').innerText = toOdia(state.score);
+                let m = "";
+                if (state.score >= 22) m = "ଅତି ଉତ୍ତମ! ତୁମର ପରିମିତି ଜ୍ଞାନ ବହୁତ ଭଲ।";
+                else if (state.score >= 15) m = "ଭଲ ଚେଷ୍ଟା! ସୂତ୍ରଗୁଡ଼ିକୁ ଆଉ ଥରେ ପଢି ଅଭ୍ୟାସ କରନ୍ତୁ।";
+                else m = "ପୁଣିଥରେ ଚେଷ୍ଟା କରନ୍ତୁ ଏବଂ NCERT ବହିର ଉଦାହରଣ ଗୁଡ଼ିକ ଦେଖନ୍ତୁ।";
+                document.getElementById('result-msg').innerText = m;
+            }
+        }
+    </script>
+</body>
+</html>
